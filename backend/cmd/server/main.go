@@ -37,6 +37,7 @@ func main() {
 		dsn = dbURL
 	}
 
+	log.Printf("DATABASE_URL set: %v", os.Getenv("DATABASE_URL") != "")
 	db, err := sql.Open("postgres", dsn)
 	if err != nil {
 		log.Fatalf("failed to open database: %v", err)
