@@ -8,16 +8,19 @@ import (
 	"time"
 
 	"github.com/garyyang1016/kingdergarten/backend/internal/model"
-	"github.com/garyyang1016/kingdergarten/backend/internal/repository"
 )
 
 var phoneRegex = regexp.MustCompile(`^\d{8,20}$`)
 
-type BookingService struct {
-	repo *repository.BookingRepository
+type BookingRepository interface {
+	Create(req model.CreateBookingRequest) (*model.Booking, error)
 }
 
-func NewBookingService(repo *repository.BookingRepository) *BookingService {
+type BookingService struct {
+	repo BookingRepository
+}
+
+func NewBookingService(repo BookingRepository) *BookingService {
 	return &BookingService{repo: repo}
 }
 
