@@ -11,6 +11,8 @@ import (
 	"github.com/garyyang1016/kingdergarten/backend/internal/repository"
 )
 
+var phoneRegex = regexp.MustCompile(`^\d{8,20}$`)
+
 type BookingService struct {
 	repo *repository.BookingRepository
 }
@@ -33,11 +35,8 @@ func (s *BookingService) Create(req model.CreateBookingRequest) (*model.Booking,
 
 	if req.Phone == "" {
 		errs = append(errs, model.ValidationError{Field: "phone", Message: "此欄位為必填"})
-	} else {
-		re := regexp.MustCompile(`^\d{8,20}$`)
-		if !re.MatchString(req.Phone) {
-			errs = append(errs, model.ValidationError{Field: "phone", Message: "請輸入有效的電話號碼"})
-		}
+	} else if !phoneRegex.MatchString(req.Phone) {
+		errs = append(errs, model.ValidationError{Field: "phone", Message: "請輸入有效的電話號碼"})
 	}
 
 	if req.Email == "" {
@@ -57,10 +56,12 @@ func (s *BookingService) Create(req model.CreateBookingRequest) (*model.Booking,
 		}
 	}
 
-	if req.ChildAge == 0 {
-		errs = append(errs, model.ValidationError{Field: "child_age", Message: "此欄位為必填"})
-	} else if req.ChildAge < 2 || req.ChildAge > 6 {
-		errs = append(errs, model.ValidationError{Field: "child_age", Message: "幼兒年齡需介於 2 至 6 歲"})
+	if req.ChildAge < 2 || req.ChildAge > 6 {
+		if req.ChildAge == 0 {
+			errs = append(errs, model.ValidationError{Field: "child_age", Message: "此欄位為必填"})
+		} else {
+			errs = append(errs, model.ValidationError{Field: "child_age", Message: "幼兒年齡需介於 2 至 6 歲"})
+		}
 	}
 
 	if len(errs) > 0 {
