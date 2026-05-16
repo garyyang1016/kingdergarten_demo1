@@ -1,6 +1,6 @@
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
-export interface BookingFormData {
+export type BookingFormData = {
   name: string;
   phone: string;
   email: string;
@@ -14,7 +14,7 @@ export interface BookingResponse {
   message: string;
 }
 
-export interface ValidationDetail {
+export type ValidationDetail = {
   field: string;
   message: string;
 }

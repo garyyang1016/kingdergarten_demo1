@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { BookingFormData, submitBooking, ValidationDetail } from "../lib/api";
+import type { BookingFormData, ValidationDetail } from "../lib/api";
+import { submitBooking } from "../lib/api";
 
 interface FormErrors {
   name?: string;
