@@ -177,7 +177,7 @@ kingdergarten/
 - **VisitBooking**: 雙欄佈局（`lg:flex-row`），左側簡介 + 右側表單
 - 欄位：name, phone, email, visit_date, child_age（select 2-6）, message（textarea）
 - 前端驗證（必填、email 格式、電話長度、日期不為過去）
-- 送出 → loading spinner 1.5s → 成功訊息（黃色勾勾 + 感謝文案）或錯誤提示
+- 送出 → 呼叫 POST /api/v1/bookings → loading spinner → 成功顯示感謝文案 或 顯示錯誤訊息
 - 使用 `fetch` 呼叫 Railway 後端 `/api/v1/bookings`
 
 ## 錯誤處理
