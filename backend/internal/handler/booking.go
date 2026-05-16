@@ -6,14 +6,17 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"github.com/garyyang1016/kingdergarten/backend/internal/model"
-	"github.com/garyyang1016/kingdergarten/backend/internal/service"
 )
 
-type BookingHandler struct {
-	svc *service.BookingService
+type BookingService interface {
+	Create(req model.CreateBookingRequest) (*model.Booking, []model.ValidationError)
 }
 
-func NewBookingHandler(svc *service.BookingService) *BookingHandler {
+type BookingHandler struct {
+	svc BookingService
+}
+
+func NewBookingHandler(svc BookingService) *BookingHandler {
 	return &BookingHandler{svc: svc}
 }
 
