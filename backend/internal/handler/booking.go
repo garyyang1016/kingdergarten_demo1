@@ -30,7 +30,7 @@ func (h *BookingHandler) Create(c *gin.Context) {
 	booking, errs := h.svc.Create(req)
 	if errs != nil {
 		c.JSON(http.StatusUnprocessableEntity, gin.H{
-			"error":   "validation failed",
+			"error":   "驗證失敗",
 			"details": errs,
 		})
 		return

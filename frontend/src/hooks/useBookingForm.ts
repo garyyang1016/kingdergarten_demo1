@@ -37,7 +37,7 @@ export function useBookingForm() {
     if (!formData.email.trim()) e.email = "此欄位為必填";
     else if (!EMAIL_REGEX.test(formData.email)) e.email = "請輸入有效的電子郵件地址";
     if (!formData.visit_date) e.visit_date = "此欄位為必填";
-    else if (new Date(formData.visit_date) < new Date(new Date().toDateString()))
+    else if (formData.visit_date < new Date().toISOString().split('T')[0])
       e.visit_date = "請選擇未來的日期";
     if (!formData.child_age) e.child_age = "此欄位為必填";
     return e;
@@ -63,13 +63,11 @@ export function useBookingForm() {
     } catch (err: unknown) {
       const apiErr = err as { error?: string; details?: ValidationDetail[] };
       if (apiErr.details) {
-        const fieldErrors: FormErrors = {};
+        const fieldErrors: Record<string, string> = {};
         apiErr.details.forEach((d) => {
-          if (d.field in fieldErrors || d.field === "name" || d.field === "phone" || d.field === "email" || d.field === "visit_date" || d.field === "child_age") {
-            fieldErrors[d.field as keyof FormErrors] = d.message;
-          }
+          fieldErrors[d.field] = d.message;
         });
-        setErrors(fieldErrors);
+        setErrors(fieldErrors as FormErrors);
       } else {
         setServerError(apiErr.error || "連線異常，請稍後再試");
       }

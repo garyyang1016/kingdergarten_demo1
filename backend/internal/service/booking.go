@@ -54,7 +54,7 @@ func (s *BookingService) Create(req model.CreateBookingRequest) (*model.Booking,
 		parsed, err := time.Parse("2006-01-02", req.VisitDate)
 		if err != nil {
 			errs = append(errs, model.ValidationError{Field: "visit_date", Message: "請輸入有效的日期格式"})
-		} else if parsed.Before(time.Now().Truncate(24 * time.Hour)) {
+		} else if parsed.Before(time.Now().UTC().Truncate(24 * time.Hour)) {
 			errs = append(errs, model.ValidationError{Field: "visit_date", Message: "請選擇未來的日期"})
 		}
 	}
