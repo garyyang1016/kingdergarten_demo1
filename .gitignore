@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.vite/
+
+# Backend binaries
+*.exe
+*.test
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Playwright
+.playwright/
+.playwright-cli/
+
+# Superpowers brainstorm artifacts
+.superpowers/
