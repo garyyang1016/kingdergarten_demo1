@@ -60,14 +60,14 @@ export function loader() {
     "og:title": "快樂陽光幼兒園 — 讓每個孩子在陽光下快樂成長",
     "og:description":
       "台北市優質幼兒園，語言發展、數學邏輯、藝術創作、體能活動、音樂律動多元課程。",
-    "og:image": `${canonical}/og-image.png`,
+    "og:image": `${canonical}/og-image.svg`,
     "og:url": canonical,
     "og:type": "website",
     "twitter:card": "summary_large_image",
     "twitter:title": "快樂陽光幼兒園 — 讓每個孩子在陽光下快樂成長",
     "twitter:description":
       "台北市優質幼兒園，語言發展、數學邏輯、藝術創作、體能活動、音樂律動多元課程。",
-    "twitter:image": `${canonical}/og-image.png`,
+    "twitter:image": `${canonical}/og-image.svg`,
     canonical,
     jsonLd,
   };
