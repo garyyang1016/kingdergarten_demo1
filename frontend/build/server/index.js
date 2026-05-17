@@ -1,6 +1,6 @@
 import { PassThrough } from "node:stream";
 import { createReadableStreamFromReadable } from "@react-router/node";
-import { Links, Meta, Outlet, Scripts, ServerRouter, UNSAFE_withComponentProps } from "react-router";
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, ServerRouter, UNSAFE_withComponentProps, UNSAFE_withErrorBoundaryProps } from "react-router";
 import { isbot } from "isbot";
 import { renderToPipeableStream } from "react-dom/server";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
@@ -65,6 +65,7 @@ function handleRequest(request, responseStatusCode, responseHeaders, routerConte
 //#endregion
 //#region app/root.tsx
 var root_exports = /* @__PURE__ */ __exportAll({
+	ErrorBoundary: () => ErrorBoundary,
 	Layout: () => Layout,
 	default: () => root_default
 });
@@ -88,11 +89,44 @@ function Layout({ children }) {
 			}),
 			/* @__PURE__ */ jsx(Links, {}),
 			/* @__PURE__ */ jsx(Meta, {})
-		] }), /* @__PURE__ */ jsxs("body", { children: [children, /* @__PURE__ */ jsx(Scripts, {})] })]
+		] }), /* @__PURE__ */ jsxs("body", { children: [
+			children,
+			/* @__PURE__ */ jsx(ScrollRestoration, {}),
+			/* @__PURE__ */ jsx(Scripts, {})
+		] })]
 	});
 }
 var root_default = UNSAFE_withComponentProps(function Root() {
 	return /* @__PURE__ */ jsx(Outlet, {});
+});
+var ErrorBoundary = UNSAFE_withErrorBoundaryProps(function ErrorBoundary() {
+	return /* @__PURE__ */ jsxs("html", {
+		lang: "zh-Hant-TW",
+		children: [/* @__PURE__ */ jsxs("head", { children: [
+			/* @__PURE__ */ jsx("meta", { charSet: "utf-8" }),
+			/* @__PURE__ */ jsx("meta", {
+				name: "viewport",
+				content: "width=device-width, initial-scale=1.0"
+			}),
+			/* @__PURE__ */ jsx("title", { children: "發生錯誤 — 快樂陽光幼兒園" })
+		] }), /* @__PURE__ */ jsx("body", { children: /* @__PURE__ */ jsxs("div", {
+			style: {
+				display: "flex",
+				flexDirection: "column",
+				alignItems: "center",
+				justifyContent: "center",
+				minHeight: "100vh",
+				fontFamily: "sans-serif"
+			},
+			children: [/* @__PURE__ */ jsx("h1", {
+				style: {
+					fontSize: "2rem",
+					marginBottom: "1rem"
+				},
+				children: "暫時出現問題"
+			}), /* @__PURE__ */ jsx("p", { children: "請稍後再試，或聯繫我們。" })]
+		}) })]
+	});
 });
 //#endregion
 //#region app/components/layout/Header.tsx
@@ -857,13 +891,13 @@ function loader$1() {
 		description: "快樂陽光幼兒園位於台北市，提供 2-6 歲幼兒多元課程 — 語言發展、數學邏輯、藝術創作、體能活動、音樂律動。預約參觀體驗陽光般的教育環境。",
 		"og:title": "快樂陽光幼兒園 — 讓每個孩子在陽光下快樂成長",
 		"og:description": "台北市優質幼兒園，語言發展、數學邏輯、藝術創作、體能活動、音樂律動多元課程。",
-		"og:image": `${canonical}/og-image.png`,
+		"og:image": `${canonical}/og-image.svg`,
 		"og:url": canonical,
 		"og:type": "website",
 		"twitter:card": "summary_large_image",
 		"twitter:title": "快樂陽光幼兒園 — 讓每個孩子在陽光下快樂成長",
 		"twitter:description": "台北市優質幼兒園，語言發展、數學邏輯、藝術創作、體能活動、音樂律動多元課程。",
-		"twitter:image": `${canonical}/og-image.png`,
+		"twitter:image": `${canonical}/og-image.svg`,
 		canonical,
 		jsonLd
 	};
@@ -944,8 +978,8 @@ async function loader() {
 //#region \0virtual:react-router/server-manifest
 var server_manifest_default = {
 	"entry": {
-		"module": "/assets/entry.client-CC-Qd6jl.js",
-		"imports": ["/assets/jsx-runtime-C2CqOcda.js"],
+		"module": "/assets/entry.client-BykZO8_R.js",
+		"imports": ["/assets/jsx-runtime-nl4niLhI.js"],
 		"css": []
 	},
 	"routes": {
@@ -961,9 +995,9 @@ var server_manifest_default = {
 			"hasClientLoader": false,
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
-			"hasErrorBoundary": false,
-			"module": "/assets/root-B3uHDVLn.js",
-			"imports": ["/assets/jsx-runtime-C2CqOcda.js"],
+			"hasErrorBoundary": true,
+			"module": "/assets/root-CvzjIeCH.js",
+			"imports": ["/assets/jsx-runtime-nl4niLhI.js"],
 			"css": ["/assets/root-B6UG9Bz7.css"],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -983,8 +1017,8 @@ var server_manifest_default = {
 			"hasClientMiddleware": false,
 			"hasDefaultExport": true,
 			"hasErrorBoundary": false,
-			"module": "/assets/_index-D4qXdrbu.js",
-			"imports": ["/assets/jsx-runtime-C2CqOcda.js"],
+			"module": "/assets/_index-Ck-F0Erp.js",
+			"imports": ["/assets/jsx-runtime-nl4niLhI.js"],
 			"css": [],
 			"clientActionModule": void 0,
 			"clientLoaderModule": void 0,
@@ -1013,8 +1047,8 @@ var server_manifest_default = {
 			"hydrateFallbackModule": void 0
 		}
 	},
-	"url": "/assets/manifest-132066c9.js",
-	"version": "132066c9",
+	"url": "/assets/manifest-9df52455.js",
+	"version": "9df52455",
 	"sri": void 0
 };
 //#endregion
